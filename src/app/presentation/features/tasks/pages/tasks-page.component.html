@@ -1,0 +1,45 @@
+<section class="page">
+  <header class="hero">
+    <p class="eyebrow">Angular Clean Architecture Template</p>
+    <h1>Production-ready, layered, and scalable by default</h1>
+    <p class="subtitle">
+      Framework concerns stay in adapters while business logic remains independent and testable.
+    </p>
+  </header>
+
+  <section class="panel">
+    <h2>Tasks (example vertical slice)</h2>
+    <form class="task-form" (ngSubmit)="createTask()">
+      <input
+        type="text"
+        placeholder="Add a task"
+        [formControl]="titleControl"
+        aria-label="Task title"
+      />
+      <button type="submit">Create</button>
+    </form>
+
+    @if (titleControl.touched && titleControl.invalid) {
+      <p class="error">Task title must be at least 3 characters.</p>
+    }
+
+    @if (errorMessage(); as message) {
+      <p class="error">{{ message }}</p>
+    }
+
+    @if (isLoading()) {
+      <p>Loading tasks...</p>
+    } @else {
+      <ul class="task-list">
+        @for (task of tasks(); track trackById($index, task)) {
+          <li [class.completed]="task.completed">
+            <button type="button" (click)="toggleCompletion(task)">
+              {{ task.completed ? 'Mark incomplete' : 'Mark complete' }}
+            </button>
+            <span>{{ task.title }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</section>
