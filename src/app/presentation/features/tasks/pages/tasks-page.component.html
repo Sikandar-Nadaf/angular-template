@@ -33,9 +33,11 @@
       <ul class="task-list">
         @for (task of tasks(); track trackById($index, task)) {
           <li [class.completed]="task.completed">
-            <button type="button" (click)="toggleCompletion(task)">
-              {{ task.completed ? 'Mark incomplete' : 'Mark complete' }}
-            </button>
+            @if (!task.completed) {
+              <button type="button" (click)="completeTask(task)">Complete</button>
+            } @else {
+              <button type="button" (click)="toggleCompletion(task)">Undo</button>
+            }
             <span>{{ task.title }}</span>
           </li>
         }

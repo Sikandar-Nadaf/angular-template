@@ -5,6 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Task } from '@domain/task/task.entity';
 import { GetTasksUseCase } from '@app/application/task/use-cases/get-tasks.use-case';
 import { CreateTaskUseCase } from '@app/application/task/use-cases/create-task.use-case';
+import { CompleteTaskUseCase } from '@app/application/task/use-cases/complete-task.use-case';
 import { ToggleTaskCompletionUseCase } from '@app/application/task/use-cases/toggle-task-completion.use-case';
 
 @Component({
@@ -18,6 +19,7 @@ export class TasksPageComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly getTasksUseCase = inject(GetTasksUseCase);
   private readonly createTaskUseCase = inject(CreateTaskUseCase);
+  private readonly completeTaskUseCase = inject(CompleteTaskUseCase);
   private readonly toggleTaskCompletionUseCase = inject(ToggleTaskCompletionUseCase);
 
   readonly titleControl = new FormControl('', {
@@ -68,6 +70,15 @@ export class TasksPageComponent {
       .subscribe({
         next: () => this.titleControl.reset(''),
         error: () => this.errorMessage.set('Unable to create task.')
+      });
+  }
+
+  completeTask(task: Task): void {
+    this.completeTaskUseCase
+      .execute(task.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        error: () => this.errorMessage.set('Unable to complete task.')
       });
   }
 

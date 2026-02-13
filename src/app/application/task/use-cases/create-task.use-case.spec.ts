@@ -18,6 +18,7 @@ describe('CreateTaskUseCase', () => {
           useValue: {
             create: createSpy,
             list: () => of([]),
+            complete: () => of(void 0),
             toggleCompletion: () => of(void 0)
           }
         }

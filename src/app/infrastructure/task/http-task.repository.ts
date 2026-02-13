@@ -16,6 +16,10 @@ export class HttpTaskRepository implements TaskRepositoryPort {
     return this.httpClient.post<Task>('/tasks', { title });
   }
 
+  complete(taskId: string): Observable<void> {
+    return this.httpClient.patch<void>(`/tasks/${taskId}/complete`, {});
+  }
+
   toggleCompletion(taskId: string): Observable<void> {
     return this.httpClient.patch<void>(`/tasks/${taskId}/toggle-completion`, {});
   }

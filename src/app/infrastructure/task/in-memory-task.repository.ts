@@ -37,11 +37,34 @@ export class InMemoryTaskRepository implements TaskRepositoryPort {
     return of(task).pipe(tap((createdTask) => this.tasks$.next([createdTask, ...this.tasks$.value])));
   }
 
+  complete(taskId: string): Observable<void> {
+    return this.tasks$.pipe(
+      take(1),
+      map((tasks) =>
+        tasks.map((task) =>
+          task.id === taskId && !task.completed
+            ? { ...task, completed: true, completedAt: new Date().toISOString() }
+            : task
+        )
+      ),
+      tap((nextTasks) => this.tasks$.next(nextTasks)),
+      map(() => void 0)
+    );
+  }
+
   toggleCompletion(taskId: string): Observable<void> {
     return this.tasks$.pipe(
       take(1),
       map((tasks) =>
-        tasks.map((task) => (task.id === taskId ? { ...task, completed: !task.completed } : task))
+        tasks.map((task) =>
+          task.id === taskId
+            ? {
+                ...task,
+                completed: !task.completed,
+                completedAt: task.completed ? undefined : new Date().toISOString()
+              }
+            : task
+        )
       ),
       tap((nextTasks) => this.tasks$.next(nextTasks)),
       map(() => void 0)
